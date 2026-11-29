@@ -8,10 +8,13 @@ function toggleMenu() {
   ham.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
-document.getElementById('hamburger').addEventListener('click', toggleMenu);
-document.querySelectorAll('#mobile-menu a').forEach(function (link) {
-  link.addEventListener('click', toggleMenu);
-});
+var hamburgerBtn = document.getElementById('hamburger');
+if (hamburgerBtn) {
+  hamburgerBtn.addEventListener('click', toggleMenu);
+  document.querySelectorAll('#mobile-menu a').forEach(function (link) {
+    link.addEventListener('click', toggleMenu);
+  });
+}
 
 // Before/after carousel
 (function () {
@@ -130,4 +133,5 @@ async function submitForm(e) {
   }
 }
 
-document.querySelector('.form-submit').addEventListener('click', submitForm);
+var submitBtn = document.querySelector('.form-submit');
+if (submitBtn) submitBtn.addEventListener('click', submitForm);
